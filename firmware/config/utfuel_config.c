@@ -1,5 +1,8 @@
 #include "utfuel_config.h"
 
+#include <float.h>
+#include <stddef.h>
+
 
 static const utfuel_vehicle_config_t vehicle_config =
 {
@@ -40,4 +43,33 @@ const utfuel_vehicle_config_t *
 utfuel_get_vehicle_config(void)
 {
     return &vehicle_config;
+}
+
+
+bool utfuel_vehicle_config_is_valid(
+    const utfuel_vehicle_config_t *config
+)
+{
+    if (config == NULL ||
+        !(config->tire_circumference_m > 0.0f && config->tire_circumference_m < FLT_MAX) ||
+        !(config->final_drive_ratio > 0.0f && config->final_drive_ratio < FLT_MAX))
+    {
+        return false;
+    }
+
+    for (unsigned int i = 0; i < UTFUEL_GEAR_COUNT; i++)
+    {
+        float ratio = config->gear_ratios[i];
+        if (!(ratio > 0.0f && ratio < FLT_MAX) || config->shift_rpm[i] == 0)
+        {
+            return false;
+        }
+
+        if (i > 0 && config->gear_ratios[i - 1] <= ratio)
+        {
+            return false;
+        }
+    }
+
+    return true;
 }

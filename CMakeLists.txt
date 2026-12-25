@@ -238,3 +238,44 @@ add_test(
     NAME Protocol
     COMMAND test_protocol
 )
+
+
+# =========================================================
+# CORE TEST
+# =========================================================
+
+add_executable(
+    test_core
+
+    tests/unit/test_core.c
+
+    firmware/core/utfuel_core.c
+
+    firmware/engine/sensors/utfuel_tps.c
+    firmware/engine/sensors/utfuel_map.c
+
+    firmware/engine/vehicle/utfuel_gear.c
+    firmware/engine/vehicle/utfuel_shift.c
+
+    firmware/config/utfuel_config.c
+)
+
+target_include_directories(
+    test_core
+    PRIVATE
+
+    firmware/core
+    firmware/hal
+    firmware/engine/sensors
+    firmware/engine/vehicle
+    firmware/config
+)
+
+if(NOT WIN32)
+    target_link_libraries(test_core PRIVATE m)
+endif()
+
+add_test(
+    NAME Core
+    COMMAND test_core
+)

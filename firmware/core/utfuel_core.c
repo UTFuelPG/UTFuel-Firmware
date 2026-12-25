@@ -1,5 +1,6 @@
 #include "utfuel_core.h"
 #include "utfuel_types.h"
+#include "../config/utfuel_config.h"
 
 #include "../hal/utfuel_hal.h"
 
@@ -16,7 +17,7 @@ static utfuel_state_t system_state =
 
 bool utfuel_core_init(void)
 {
-    if (!utfuel_hal_init())
+    if (!utfuel_vehicle_config_is_valid(utfuel_get_vehicle_config()) || !utfuel_hal_init())
     {
         system_state =
             UTFUEL_STATE_FAULT;
@@ -31,8 +32,19 @@ bool utfuel_core_init(void)
 }
 
 
+utfuel_state_t utfuel_core_get_state(void)
+{
+    return system_state;
+}
+
+
 void utfuel_core_update(void)
 {
+    if (system_state == UTFUEL_STATE_FAULT)
+    {
+        return;
+    }
+
     utfuel_raw_input_t raw_input = {0};
 
     utfuel_vehicle_data_t vehicle_data = {0};
@@ -83,12 +95,14 @@ void utfuel_core_update(void)
 
 
     /*
-     * Temperaturas serão implementadas
-     * posteriormente.
+     * No NTC calibration curves are defined yet. Keep the values invalid
+     * instead of publishing zero as a measured temperature.
      */
     vehicle_data.coolant_temp_c = 0.0f;
+    vehicle_data.coolant_temp_valid = false;
 
     vehicle_data.intake_temp_c = 0.0f;
+    vehicle_data.intake_temp_valid = false;
 
 
     /*
@@ -109,6 +123,10 @@ void utfuel_core_update(void)
             vehicle_data.engine_rpm,
             vehicle_data.gear
         );
+
+    system_state = vehicle_data.shift_warning
+        ? UTFUEL_STATE_WARNING
+        : UTFUEL_STATE_RUNNING;
 
 
     /*

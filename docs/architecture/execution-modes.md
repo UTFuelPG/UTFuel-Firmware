@@ -3,6 +3,11 @@ UTFuel Execution Modes
 1. HOST
    Executa no computador.
    Utilizado para testar lógica.
+   O core expõe BOOT, READY, RUNNING, WARNING e FAULT por
+   `utfuel_core_get_state()`. WARNING indica que o limite de troca
+   configurado foi atingido.
+   CLT e IAT ainda não possuem curvas de calibração; seus valores são
+   marcados como inválidos na estrutura de dados.
 
 2. STM32 BENCH
    Executa no STM32.

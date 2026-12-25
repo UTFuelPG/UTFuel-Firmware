@@ -1,6 +1,8 @@
 #ifndef UTFUEL_CONFIG_H
 #define UTFUEL_CONFIG_H
 
+#include <stdbool.h>
+
 #define UTFUEL_GEAR_COUNT 6
 
 typedef struct
@@ -18,5 +20,9 @@ typedef struct
 
 const utfuel_vehicle_config_t *
 utfuel_get_vehicle_config(void);
+
+bool utfuel_vehicle_config_is_valid(
+    const utfuel_vehicle_config_t *config
+);
 
 #endif

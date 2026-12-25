@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 #include "utfuel_gear.h"
 #include "utfuel_config.h"
@@ -28,6 +29,23 @@ static int assert_gear(
         actual
     );
 
+    return 0;
+}
+
+
+static int assert_bool(
+    const char *name,
+    int expected,
+    int actual
+)
+{
+    if (expected != actual)
+    {
+        printf("[FAIL] %s | expected %d | actual %d\n", name, expected, actual);
+        return 1;
+    }
+
+    printf("[PASS] %s\n", name);
     return 0;
 }
 
@@ -64,6 +82,21 @@ int main(void)
 
     const utfuel_vehicle_config_t *config =
         utfuel_get_vehicle_config();
+
+    failures += assert_bool(
+        "Configured vehicle data is valid",
+        1,
+        utfuel_vehicle_config_is_valid(config)
+    );
+
+    utfuel_vehicle_config_t invalid_config;
+    memcpy(&invalid_config, config, sizeof(invalid_config));
+    invalid_config.gear_ratios[1] = invalid_config.gear_ratios[0];
+    failures += assert_bool(
+        "Duplicate gear ratios are invalid",
+        0,
+        utfuel_vehicle_config_is_valid(&invalid_config)
+    );
 
 
     const unsigned int rpm = 6000;

@@ -59,7 +59,9 @@ typedef struct
     float map_kpa;
 
     float coolant_temp_c;
+    bool coolant_temp_valid;
     float intake_temp_c;
+    bool intake_temp_valid;
 
     float battery_voltage;
 
