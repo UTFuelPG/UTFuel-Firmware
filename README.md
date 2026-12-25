@@ -129,8 +129,8 @@ Requisitos: CMake 3.20 ou superior e um compilador C11.
 
 ```sh
 cmake -S . -B build
-cmake --build build
-ctest --test-dir build --output-on-failure
+cmake --build build --config Debug
+ctest --test-dir build -C Debug --output-on-failure
 ```
 
 O alvo `utfuel_host` lê mensagens pela entrada padrão e escreve respostas na

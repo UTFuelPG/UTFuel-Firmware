@@ -40,8 +40,8 @@ These instructions apply to all work in this repository, including work by peopl
 
   ```sh
   cmake -S . -B build
-  cmake --build build
-  ctest --test-dir build --output-on-failure
+  cmake --build build --config Debug
+  ctest --test-dir build -C Debug --output-on-failure
   ```
 
 - If a build or test cannot be run, state that clearly and give the reason. Do not claim verification that was not performed.
