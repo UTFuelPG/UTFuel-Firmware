@@ -123,6 +123,11 @@ concluída, `RUNNING` uma amostra processada, `WARNING` o limite de troca
 atingido e `FAULT` falha de configuração ou inicialização da HAL. Esse estado
 ainda não faz parte do pacote `OUT`.
 
+A arquitetura futura prevê dois firmwares na ECU: o STM32 como controlador
+principal e um ESP32 dedicado à GUI touch. Essa divisão ainda é um plano; o
+enlace interno e seu protocolo não foram definidos. Consulte
+[a arquitetura planejada de dois microcontroladores](docs/architecture/ecu-dual-mcu.md).
+
 ## Compilar e testar no HOST
 
 Requisitos: CMake 3.20 ou superior e um compilador C11.
@@ -141,4 +146,5 @@ saída padrão. Os testes unitários e de protocolo não precisam de ECU física
 - [Padrões para alterações e agentes](AGENTS.md)
 - [Protocolo HOST UTFuel v0.1](docs/protocols/utfuel-protocol-v0.1.md)
 - [Modos de execução](docs/architecture/execution-modes.md)
+- [Arquitetura planejada de dois microcontroladores](docs/architecture/ecu-dual-mcu.md)
 - [Configuração temporária de veículo](config/engines/default.md)

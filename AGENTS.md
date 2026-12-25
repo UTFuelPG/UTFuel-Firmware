@@ -6,6 +6,7 @@ These instructions apply to all work in this repository, including work by peopl
 
 - UTFuel is firmware for an automotive ECU. The current build is a portable C11 HOST implementation used to exercise firmware logic and its text protocol.
 - The project README describes an academic proof of concept. Do not present this firmware as ready for installation or use in a vehicle.
+- The planned ECU separates the main STM32 control firmware from an ESP32 touch-GUI firmware. Keep that ESP32 role distinct from the external ESP32-S3 signal simulator described in hardware-interface documentation; the internal link and protocol are not decided yet.
 - Treat STM32, vehicle, and physical simulator features as planned unless source code and a build target show they are implemented. Markdown placeholders under subsystem directories describe plans, not working features.
 - Keep hardware access behind `firmware/hal`. Do not put platform-specific I/O in engine logic or the core.
 - The `UTFuel-TestBench` directory is a related project. Change it only when the task explicitly includes the TestBench.

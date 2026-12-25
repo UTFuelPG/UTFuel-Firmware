@@ -16,3 +16,11 @@ UTFuel Execution Modes
 3. VEHICLE
    Futuramente executa na ECU instalada
    no veículo.
+
+## Arquitetura alvo da ECU
+
+A direção planejada é uma ECU com dois microcontroladores e dois firmwares:
+STM32 para aquisição, processamento e controle principal; ESP32 para GUI e
+tela touch. O ESP32 envia solicitações de interface ao STM32, que valida e
+mantém autoridade sobre a lógica e as saídas de controle. O enlace interno e
+seu protocolo ainda estão TBD. Veja `ecu-dual-mcu.md`.
