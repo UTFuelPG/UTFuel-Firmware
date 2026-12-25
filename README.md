@@ -123,9 +123,11 @@ concluída, `RUNNING` uma amostra processada, `WARNING` o limite de troca
 atingido e `FAULT` falha de configuração ou inicialização da HAL. Esse estado
 ainda não faz parte do pacote `OUT`.
 
-A arquitetura futura prevê dois firmwares na ECU: o STM32 como controlador
-principal e um ESP32 dedicado à GUI touch. Essa divisão ainda é um plano; o
-enlace interno e seu protocolo não foram definidos. Consulte
+A arquitetura futura prevê dois firmwares na mesma PCB da ECU: o STM32 como
+controlador principal e um ESP32 dedicado à GUI touch. Alterar parâmetros com
+o motor funcionando é desejável, mas opcional; os limites e parâmetros aceitos
+terão de ser validados pelo STM32. O enlace interno e seu protocolo ainda não
+foram definidos. Consulte
 [a arquitetura planejada de dois microcontroladores](docs/architecture/ecu-dual-mcu.md).
 
 ## Compilar e testar no HOST

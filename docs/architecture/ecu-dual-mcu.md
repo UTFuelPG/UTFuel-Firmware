@@ -2,6 +2,10 @@
 
 **Status:** direção arquitetural planejada; ainda não implementada nem validada em hardware.
 
+**Topologia pretendida:** STM32 e ESP32 na mesma PCB personalizada.
+
+**Ajuste de parâmetros em operação:** desejável, mas opcional; não é requisito para a primeira versão da ECU.
+
 ## Responsabilidades
 
 ### STM32 — firmware principal da ECU
@@ -33,7 +37,9 @@ Sensores e entradas do motor
             └──── medições/estado ────> ESP32 — GUI touch ─────┘
 ```
 
-O canal de comunicação interno entre os microcontroladores ainda não foi definido. UART, CAN ou SPI são possibilidades a avaliar, não decisões tomadas. Também estão em aberto o formato/versionamento do protocolo, a frequência de atualização, o tratamento de dados antigos, a confirmação de comandos e o comportamento durante reinicialização ou perda de comunicação.
+O canal de comunicação interno entre os microcontroladores ainda não foi definido. UART, CAN ou SPI são possibilidades a avaliar, não decisões tomadas. Como os dois chips devem ficar na mesma PCB, a escolha deve considerar volume de telemetria, simplicidade, imunidade a ruído e complexidade do hardware. Também estão em aberto o formato/versionamento do protocolo, a frequência de atualização, o tratamento de dados antigos, a confirmação de comandos e o comportamento durante reinicialização ou perda de comunicação.
+
+Se a edição de parâmetros com o motor funcionando for implementada, o STM32 deve continuar como autoridade: validar o parâmetro e seu valor, aplicar limites e condições de operação, e confirmar ao ESP32 o valor efetivamente aceito. A lista de parâmetros ajustáveis, os que exigem motor parado e a forma de persistir as alterações ainda precisam ser definidos. A GUI não deve depender desse recurso para a operação básica da ECU.
 
 ## Relação com o simulador de bancada
 
