@@ -82,3 +82,8 @@ ERR,<sequence>,<error_code>
 Example:
 
 ERR,1001,INVALID_PACKET
+
+For a malformed `IN` packet, the HOST firmware returns the sequence when the
+`IN` prefix and unsigned 32-bit sequence can still be parsed. It uses sequence
+`0` when that cannot be done. This lets the TestBench correlate most rejected
+requests without accepting the rest of the malformed packet.

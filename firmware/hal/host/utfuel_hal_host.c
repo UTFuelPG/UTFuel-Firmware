@@ -73,8 +73,15 @@ bool utfuel_hal_read_inputs(
         /*
          * Invalid packet
          */
+        uint32_t sequence_id = 0;
+        (void)utfuel_protocol_extract_input_sequence(
+            buffer,
+            &sequence_id
+        );
+
         printf(
-            "ERR,0,INVALID_PACKET\n"
+            "ERR,%lu,INVALID_PACKET\n",
+            (unsigned long)sequence_id
         );
 
         fflush(stdout);

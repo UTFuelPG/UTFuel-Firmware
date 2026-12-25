@@ -188,6 +188,37 @@ bool utfuel_protocol_parse_input(
 }
 
 
+bool utfuel_protocol_extract_input_sequence(
+    const char *line,
+    uint32_t *sequence_id
+)
+{
+    if (line == NULL || sequence_id == NULL)
+    {
+        return false;
+    }
+
+    size_t line_length = strlen(line);
+    if (line_length == 0 || line_length > UTFUEL_MAX_INPUT_LINE)
+    {
+        return false;
+    }
+
+    const char *cursor = line;
+    char prefix[UTFUEL_MAX_FIELD_SIZE];
+    uint32_t parsed_sequence;
+
+    if (!parse_field(&cursor, ',', prefix, sizeof(prefix)) || strcmp(prefix, "IN") != 0 ||
+        !parse_uint32_field(&cursor, ',', &parsed_sequence))
+    {
+        return false;
+    }
+
+    *sequence_id = parsed_sequence;
+    return true;
+}
+
+
 bool utfuel_protocol_is_ping(
     const char *line,
     uint32_t *sequence_id

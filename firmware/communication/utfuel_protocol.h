@@ -12,6 +12,11 @@ bool utfuel_protocol_parse_input(
     utfuel_raw_input_t *input
 );
 
+bool utfuel_protocol_extract_input_sequence(
+    const char *line,
+    uint32_t *sequence_id
+);
+
 
 bool utfuel_protocol_is_ping(
     const char *line,

@@ -139,6 +139,22 @@ int main(void)
         )
     );
 
+    uint32_t error_sequence = 0;
+    failures += assert_bool(
+        "Extract sequence from malformed input",
+        true,
+        utfuel_protocol_extract_input_sequence(
+            "IN,1234,not-a-voltage,2.1,1200,2500,13.8,8500,90",
+            &error_sequence
+        )
+    );
+    failures += assert_int("Extracted error sequence", 1234, error_sequence);
+    failures += assert_bool(
+        "Reject sequence extraction from another command",
+        false,
+        utfuel_protocol_extract_input_sequence("PING,1234", &error_sequence)
+    );
+
     utfuel_raw_input_t unchanged = {
         .sequence_id = 77,
         .engine_rpm = 88
