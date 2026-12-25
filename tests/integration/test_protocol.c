@@ -31,6 +31,29 @@ static int assert_int(
 }
 
 
+static int assert_bool(
+    const char *name,
+    bool expected,
+    bool actual
+)
+{
+    if (expected != actual)
+    {
+        printf(
+            "[FAIL] %s | expected %d | actual %d\n",
+            name,
+            expected ? 1 : 0,
+            actual ? 1 : 0
+        );
+
+        return 1;
+    }
+
+    printf("[PASS] %s\n", name);
+    return 0;
+}
+
+
 int main(void)
 {
     int failures = 0;
@@ -80,6 +103,58 @@ int main(void)
         input.engine_rpm
     );
 
+    failures += assert_bool(
+        "Reject extra input field",
+        false,
+        utfuel_protocol_parse_input(
+            "IN,1001,3.50,2.10,1200,2500,13.80,8500,90.0,extra",
+            &input
+        )
+    );
+
+    failures += assert_bool(
+        "Reject non-finite input value",
+        false,
+        utfuel_protocol_parse_input(
+            "IN,1001,nan,2.10,1200,2500,13.80,8500,90.0",
+            &input
+        )
+    );
+
+    failures += assert_bool(
+        "Reject negative input value",
+        false,
+        utfuel_protocol_parse_input(
+            "IN,1001,3.50,2.10,1200,2500,13.80,8500,-1.0",
+            &input
+        )
+    );
+
+    failures += assert_bool(
+        "Reject uint32 overflow",
+        false,
+        utfuel_protocol_parse_input(
+            "IN,4294967296,3.50,2.10,1200,2500,13.80,8500,90.0",
+            &input
+        )
+    );
+
+    utfuel_raw_input_t unchanged = {
+        .sequence_id = 77,
+        .engine_rpm = 88
+    };
+
+    failures += assert_bool(
+        "Invalid packet leaves input unchanged",
+        false,
+        utfuel_protocol_parse_input(
+            "IN,1,3.5,2.1,1200,2500,13.8,8000,-1",
+            &unchanged
+        )
+    );
+    failures += assert_int("Unchanged sequence after rejection", 77, unchanged.sequence_id);
+    failures += assert_int("Unchanged RPM after rejection", 88, unchanged.engine_rpm);
+
 
     /*
      * PING packet test
@@ -112,6 +187,18 @@ int main(void)
         "PING sequence",
         3456,
         ping_sequence
+    );
+
+    failures += assert_bool(
+        "Reject PING with trailing data",
+        false,
+        utfuel_protocol_is_ping("PING,3456,extra", &ping_sequence)
+    );
+
+    failures += assert_bool(
+        "Reject PING uint32 overflow",
+        false,
+        utfuel_protocol_is_ping("PING,4294967296", &ping_sequence)
     );
 
 

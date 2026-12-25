@@ -11,7 +11,7 @@ Each message is ASCII encoded and terminated by a newline (`\n`).
 
 ---
 
-## Input packeteu col
+## Input packet
 
 Format:
 
@@ -36,7 +36,7 @@ Fields:
 
 ### Input validation
 
-The HOST firmware accepts input lines up to 255 characters. It rejects packets with missing or extra fields, invalid numeric values, non-finite floating-point values, negative voltage/resistance/speed values, or sequence/RPM values outside the `uint32_t` range. A rejected packet does not update the output data.
+The HOST firmware accepts input lines up to 255 characters. Numeric fields use a period as the decimal separator. It rejects packets with missing or extra fields, invalid numeric values, non-finite floating-point values, negative voltage/resistance/speed values, or sequence/RPM values outside the `uint32_t` range. A rejected packet does not update the parsed input.
 
 No upper engineering limits are defined here for sensor voltages, resistances, battery voltage, or speed. TPS and MAP conversion apply their own calibration behavior after parsing.
 
@@ -63,6 +63,8 @@ PING,<sequence>
 Response:
 
 PONG,<sequence>
+
+The HOST firmware accepts only a decimal `uint32_t` sequence followed by the end of the line. Extra fields and values outside the `uint32_t` range are rejected.
 
 ---
 

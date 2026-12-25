@@ -198,20 +198,23 @@ bool utfuel_protocol_is_ping(
         return false;
     }
 
-    unsigned long sequence;
-
-    int fields = sscanf(
-        line,
-        "PING,%lu",
-        &sequence
-    );
-
-    if (fields != 1)
+    size_t line_length = strlen(line);
+    if (line_length == 0 || line_length > UTFUEL_MAX_INPUT_LINE)
     {
         return false;
     }
 
-    *sequence_id = (uint32_t)sequence;
+    const char *cursor = line;
+    char prefix[UTFUEL_MAX_FIELD_SIZE];
+    uint32_t parsed_sequence;
+
+    if (!parse_field(&cursor, ',', prefix, sizeof(prefix)) || strcmp(prefix, "PING") != 0 ||
+        !parse_uint32_field(&cursor, '\0', &parsed_sequence))
+    {
+        return false;
+    }
+
+    *sequence_id = parsed_sequence;
 
     return true;
 }
