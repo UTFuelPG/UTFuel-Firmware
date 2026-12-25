@@ -25,18 +25,18 @@ Fields:
 
 | Field | Unit |
 | --- | --- |
-| sequence | integer |
-| tps_voltage | V |
-| map_voltage | V |
-| clt_resistance | ohm |
-| iat_resistance | ohm |
-| battery_voltage | V |
-| rpm | RPM |
-| speed | km/h |
+| sequence | unsigned 32-bit integer |
+| tps_voltage | V, finite non-negative decimal |
+| map_voltage | V, finite non-negative decimal |
+| clt_resistance | ohm, finite non-negative decimal |
+| iat_resistance | ohm, finite non-negative decimal |
+| battery_voltage | V, finite non-negative decimal |
+| rpm | unsigned 32-bit integer |
+| speed | km/h, finite non-negative decimal |
 
 ### Input validation
 
-The HOST firmware accepts input lines up to 255 characters. Numeric fields use a period as the decimal separator. It rejects packets with missing or extra fields, invalid numeric values, non-finite floating-point values, negative voltage/resistance/speed values, or sequence/RPM values outside the `uint32_t` range. A rejected packet does not update the parsed input.
+The HOST firmware accepts input lines up to 255 ASCII characters. Numeric fields use a period as the decimal separator. It rejects packets with missing or extra fields, invalid numeric values, non-finite floating-point values, negative voltage/resistance/speed values, or sequence/RPM values outside the `uint32_t` range. A rejected packet does not update the parsed input.
 
 No upper engineering limits are defined here for sensor voltages, resistances, battery voltage, or speed. TPS and MAP conversion apply their own calibration behavior after parsing.
 
@@ -51,6 +51,11 @@ OUT,<sequence>,<rpm>,<tps>,<map>,<battery>,<speed>,<gear>,<shift>
 Example:
 
 OUT,1001,8500,75.00,90.20,13.80,90.00,3,0
+
+The `OUT` fields are sequence (uint32), RPM (uint32), TPS (percent), MAP
+(kPa), battery (V), speed (km/h), gear (`-1` unknown, `0` neutral, `1`–`6`),
+and shift warning (`0` or `1`). CLT and IAT are not included in this protocol
+version.
 
 ---
 

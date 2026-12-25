@@ -1,3 +1,11 @@
+## Unreleased
+
+- Endurecida a validação dos pacotes `IN` e `PING`, com rejeição de campos extras, números inválidos e overflow.
+- Adicionados testes de validação do protocolo, configuração, estado do core e tolerância da detecção de marcha.
+- Validada a configuração temporária do veículo durante a inicialização do core.
+- Expostos estados do core e indicadores de validade para temperaturas CLT/IAT ainda sem calibração.
+- Adicionada histerese à detecção de marcha e documentação de build/teste HOST.
+
 v0.0.0 (03/09/2026)
 - Projeto Criado
 

@@ -103,3 +103,42 @@ O projeto será desenvolvido em etapas.
 - integração CAN;
 - aquisição de dados;
 - validação progressiva em veículo.
+
+---
+
+## Firmware nesta branch
+
+O firmware atualmente tem um alvo HOST em C11 para exercitar a lógica e o
+protocolo no computador. O fluxo recebe um pacote `IN`, converte TPS e MAP,
+estima a marcha a partir de RPM e velocidade, calcula o aviso de troca e
+responde com `OUT`. O protocolo também suporta `PING`/`PONG`.
+
+CLT e IAT ainda não têm curvas de calibração. Os campos de temperatura são
+marcados como inválidos; os valores de resistência recebidos ainda não são
+convertidos em temperatura. A configuração de pneu, transmissão e RPM de troca
+é temporária e deve ser validada para cada veículo.
+
+O estado do core pode ser consultado pela API C. `READY` indica inicialização
+concluída, `RUNNING` uma amostra processada, `WARNING` o limite de troca
+atingido e `FAULT` falha de configuração ou inicialização da HAL. Esse estado
+ainda não faz parte do pacote `OUT`.
+
+## Compilar e testar no HOST
+
+Requisitos: CMake 3.20 ou superior e um compilador C11.
+
+```sh
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+O alvo `utfuel_host` lê mensagens pela entrada padrão e escreve respostas na
+saída padrão. Os testes unitários e de protocolo não precisam de ECU física.
+
+## Documentação
+
+- [Padrões para alterações e agentes](AGENTS.md)
+- [Protocolo HOST UTFuel v0.1](docs/protocols/utfuel-protocol-v0.1.md)
+- [Modos de execução](docs/architecture/execution-modes.md)
+- [Configuração temporária de veículo](config/engines/default.md)
