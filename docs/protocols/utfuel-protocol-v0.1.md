@@ -34,6 +34,12 @@ Fields:
 | rpm | RPM |
 | speed | km/h |
 
+### Input validation
+
+The HOST firmware accepts input lines up to 255 characters. It rejects packets with missing or extra fields, invalid numeric values, non-finite floating-point values, negative voltage/resistance/speed values, or sequence/RPM values outside the `uint32_t` range. A rejected packet does not update the output data.
+
+No upper engineering limits are defined here for sensor voltages, resistances, battery voltage, or speed. TPS and MAP conversion apply their own calibration behavior after parsing.
+
 ---
 
 ## Output packet
