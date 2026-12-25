@@ -56,6 +56,28 @@ TestBench ──> ESP32-S3 simulador externo ── sinais físicos ──> STM3
                                                             tela touch
 ```
 
+## Interface touch
+
+A direção proposta para a GUI é modular e personalizável sem computador ou celular. O usuário poderá organizar widgets de telemetria na própria tela da ECU. Uma grade com encaixe (snap-to-grid) é uma primeira opção prática: permite arrastar e dimensionar widgets respeitando as dimensões da tela e mantém alertas prioritários numa área fixa. A viabilidade final depende do display, resolução, controlador touch e memória escolhidos.
+
+O ESP32 pode persistir o layout localmente. Dados de veículo e avisos de controle continuam vindo do STM32; a GUI não deve recalcular estados oficiais da ECU.
+
+## PIN opcional para liberar a injeção
+
+O comportamento desejado é:
+
+1. Com a ignição desligada, a autorização fica bloqueada.
+2. Ao ligar a parte elétrica, a ECU solicita o PIN na tela.
+3. O STM32 valida o PIN e, se correto, libera a injeção.
+4. A liberação permanece durante o uso e é removida quando o veículo é desligado.
+5. Na próxima ativação, um novo PIN é necessário se a opção estiver habilitada.
+
+O PIN é uma opção configurável, mas o STM32 deve ser a autoridade da validação e da permissão de injeção. O ESP32 apresenta o teclado e encaminha a tentativa; reinicialização ou perda do ESP32 não pode criar uma autorização. O STM32 precisa de um sinal elétrico confiável de ignição para detectar o ciclo de desligamento. A implementação também deve evitar cortar a injeção devido a uma falha da GUI enquanto o motor estiver funcionando.
+
+O significado de “bloquear a partida” depende das saídas controladas pela ECU: bloquear a injeção impede o motor de funcionar, mas não necessariamente impede o motor de girar no arranque. A ligação ao relé de partida, se desejada, é uma decisão separada de hardware e segurança.
+
+A proteção real contra roubo ainda depende de um projeto de segurança além da tela PIN: armazenamento protegido, limite de tentativas, recuperação autorizada, proteção de firmware e definição de ameaças. O PIN ainda não está implementado e não deve ser considerado um imobilizador validado.
+
 ## Implementação atual
 
-O alvo HOST atual não implementa a comunicação entre dois microcontroladores, a GUI, a tela touch nem saídas físicas da ECU. Esta arquitetura deve orientar o desenho futuro sem ser confundida com funcionalidade existente.
+O alvo HOST atual não implementa a comunicação entre dois microcontroladores, a GUI, a tela touch, o PIN nem saídas físicas da ECU. Esta arquitetura deve orientar o desenho futuro sem ser confundida com funcionalidade existente.

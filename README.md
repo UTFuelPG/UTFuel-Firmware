@@ -127,7 +127,9 @@ A arquitetura futura prevê dois firmwares na mesma PCB da ECU: o STM32 como
 controlador principal e um ESP32 dedicado à GUI touch. Alterar parâmetros com
 o motor funcionando é desejável, mas opcional; os limites e parâmetros aceitos
 terão de ser validados pelo STM32. O enlace interno e seu protocolo ainda não
-foram definidos. Consulte
+foram definidos. O plano também prevê uma GUI modular com widgets organizáveis
+na própria tela e um PIN opcional para autorizar a injeção a cada ciclo de
+ignição. Esses recursos ainda não estão implementados. Consulte
 [a arquitetura planejada de dois microcontroladores](docs/architecture/ecu-dual-mcu.md).
 
 ## Compilar e testar no HOST
