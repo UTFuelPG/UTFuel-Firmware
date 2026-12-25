@@ -11,4 +11,10 @@ utfuel_gear_t utfuel_detect_gear(
     float vehicle_speed_kmh
 );
 
+utfuel_gear_t utfuel_update_gear(
+    uint32_t engine_rpm,
+    float vehicle_speed_kmh,
+    utfuel_gear_t previous_gear
+);
+
 #endif

@@ -14,6 +14,9 @@
 static utfuel_state_t system_state =
     UTFUEL_STATE_BOOT;
 
+static utfuel_gear_t current_gear =
+    UTFUEL_GEAR_UNKNOWN;
+
 
 bool utfuel_core_init(void)
 {
@@ -27,6 +30,7 @@ bool utfuel_core_init(void)
 
     system_state =
         UTFUEL_STATE_READY;
+    current_gear = UTFUEL_GEAR_UNKNOWN;
 
     return true;
 }
@@ -109,10 +113,12 @@ void utfuel_core_update(void)
      * Detecção da marcha.
      */
     vehicle_data.gear =
-        utfuel_detect_gear(
+        utfuel_update_gear(
             vehicle_data.engine_rpm,
-            vehicle_data.vehicle_speed_kmh
+            vehicle_data.vehicle_speed_kmh,
+            current_gear
         );
+    current_gear = vehicle_data.gear;
 
 
     /*

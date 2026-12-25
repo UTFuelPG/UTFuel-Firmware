@@ -147,6 +147,26 @@ int main(void)
         )
     );
 
+    float within_hysteresis_speed = calculate_speed_for_gear(6000, 2.70f);
+    failures += assert_gear(
+        "Previous gear is retained inside hysteresis",
+        UTFUEL_GEAR_1,
+        utfuel_update_gear(6000, within_hysteresis_speed, UTFUEL_GEAR_1)
+    );
+
+    float outside_hysteresis_speed = calculate_speed_for_gear(6000, 2.60f);
+    failures += assert_gear(
+        "Gear becomes unknown outside tolerance",
+        UTFUEL_GEAR_UNKNOWN,
+        utfuel_update_gear(6000, outside_hysteresis_speed, UTFUEL_GEAR_1)
+    );
+
+    failures += assert_gear(
+        "Invalid speed is rejected",
+        UTFUEL_GEAR_UNKNOWN,
+        utfuel_update_gear(6000, -1.0f, UTFUEL_GEAR_1)
+    );
+
 
     if (failures > 0)
     {
